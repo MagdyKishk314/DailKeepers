@@ -50,3 +50,4 @@ Quoted after the audit call, based on your dialer, number of seats and what need
 - [Build Your CRM](https://www.dialkeepers.pro/build-your-crm)
 - [About](https://www.dialkeepers.pro/about)
 - [Blog](https://www.dialkeepers.pro/blog): guides for call center owners
+- [Privacy Policy](https://www.dialkeepers.pro/privacy)

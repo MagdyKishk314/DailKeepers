@@ -25,8 +25,10 @@ Ideas for improving dialkeepers.pro, in rough priority order. Tick items off as 
 ## 1. Capture and measure every lead (now)
 
 - [ ] Create a Microsoft Clarity project and add `CLARITY_ID` in Vercel.
-- [ ] Meta Pixel still loads before cookie consent for EU/UK visitors. Gate it behind the consent banner before running ads there.
-- [ ] Add a short privacy policy page and link it from the cookie banner and footer.
+- [x] Meta Pixel waits for cookie consent in the EU/EEA/UK/CH.
+- [x] Privacy policy page (/privacy), linked from the footer and the cookie banner.
+- [ ] Set up the privacy@dialkeepers.pro mailbox (or change the address in public/privacy.html).
+- [ ] Have the privacy policy reviewed by a lawyer before running ads in the EU/UK.
 
 - [ ] Send a test audit request on the live site. Confirm it reaches Gmail and that "Lead" shows in Meta Test Events. This also confirms the SMTP env vars are set in Vercel.
 - [ ] Turn Web Analytics on in the Vercel dashboard and check that visits appear.

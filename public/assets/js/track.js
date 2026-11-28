@@ -1,7 +1,8 @@
 /* Dialkeepers analytics. Sends page views, clicks, scroll depth, time on page and the
    audit-form steps to /api/collect (stored in our own database, shown in /admin).
    - Visitors in the EU/EEA/UK/Switzerland see a consent banner. Until they accept, nothing is
-     stored in their browser beyond this tab's session, and Microsoft Clarity is not loaded.
+     stored in their browser beyond this tab's session, and Microsoft Clarity and the Meta Pixel
+     are not loaded.
    - Everyone else is remembered with a random visitor id, so returning visitors are recognised.
    Other scripts can record an event with window.dkTrack("lead"). */
 (function () {
@@ -36,7 +37,9 @@
 
   var consent = get("localStorage", "dk_consent"); // "granted", "denied", "implied" or null
   var vid = consent === "granted" || consent === "implied" ? get("localStorage", "dk_vid") : null;
-  if (!vid) vid = id(); // kept in memory only, until we know it may be stored
+  // No choice yet: an id kept in memory only, until we know it may be stored.
+  // Turned off: no id at all, so the visit is counted anonymously.
+  if (!vid && consent !== "denied") vid = id();
 
   var queue = [];
   var started = now;
@@ -95,10 +98,14 @@
           consent = "implied";
           set("localStorage", "dk_consent", consent);
         }
-        if (consent !== "denied") remember();
-        if (consent !== "denied") loadClarity(r.clarityId);
+        if (consent !== "denied") {
+          remember();
+          loadClarity(r.clarityId);
+          loadPixel();
+        }
       } else if (consent === "granted") {
         loadClarity(r.clarityId);
+        loadPixel();
       } else if (!consent || consent === "implied") {
         showBanner(r.clarityId);
       }
@@ -106,7 +113,7 @@
   }
 
   function remember() {
-    set("localStorage", "dk_vid", vid);
+    if (vid) set("localStorage", "dk_vid", vid);
   }
 
   function loadClarity(clarityId) {
@@ -119,6 +126,33 @@
     window.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "granted" });
   }
 
+  // Meta Pixel (ad measurement). main.js sends "Lead" and "Schedule" through it when it is loaded.
+  function loadPixel() {
+    if (window.fbq) return;
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0;
+      t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+    }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+    window.fbq("init", "2337230370408550");
+    window.fbq("track", "PageView");
+  }
+
+  // The privacy page's buttons call this to change the choice.
+  window.dkConsent = function (value) {
+    consent = value === "granted" ? "granted" : "denied";
+    set("localStorage", "dk_consent", consent);
+    if (consent === "denied") {
+      try { localStorage.removeItem("dk_vid"); } catch (e) {}
+      vid = null;
+    } else {
+      if (!vid) vid = id();
+      remember();
+      loadPixel();
+    }
+    window.dkTrack("consent", { value: consent });
+  };
+
   function showBanner(clarityId) {
     if (document.getElementById("consent")) return;
     var box = document.createElement("section");
@@ -126,7 +160,7 @@
     box.className = "consent on-navy";
     box.setAttribute("aria-label", "Cookie choice");
     box.innerHTML =
-      '<p>We use cookies to see how visitors use this site and to measure our ads, so we can improve both.</p>' +
+      '<p>We use cookies to see how visitors use this site and to measure our ads, so we can improve both. <a href="/privacy">Privacy policy</a></p>' +
       '<div class="consent-actions"><button class="btn btn-small btn-amber" type="button" data-choice="granted">Accept</button>' +
       '<button class="btn btn-small btn-quiet" type="button" data-choice="denied">Decline</button></div>';
     box.addEventListener("click", function (e) {
@@ -137,6 +171,7 @@
       if (consent === "granted") {
         remember();
         loadClarity(clarityId);
+        loadPixel();
       }
       window.dkTrack("consent", { value: consent });
       box.remove();

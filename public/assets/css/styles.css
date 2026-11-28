@@ -1743,3 +1743,20 @@ main .empty {
   display: flex;
   gap: 10px;
 }
+
+/* Privacy page */
+.table-scroll {
+  overflow-x: auto;
+}
+.consent-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.consent-status {
+  font-weight: 700;
+}
+.consent a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
