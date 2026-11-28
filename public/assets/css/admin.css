@@ -408,6 +408,11 @@ body.admin {
   height: 100%;
   object-fit: cover;
 }
+.editor .sub-label {
+  margin-top: 8px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
 .cover-actions {
   display: flex;
   gap: 8px;

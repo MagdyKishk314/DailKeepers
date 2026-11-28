@@ -163,7 +163,7 @@
 
   // ---------- Editor ----------
   var form = $("editor");
-  var f = { title: $("f-title"), slug: $("f-slug"), summary: $("f-summary"), body: $("f-body") };
+  var f = { title: $("f-title"), slug: $("f-slug"), summary: $("f-summary"), body: $("f-body"), coverAlt: $("f-cover-alt") };
 
   function slugify(s) {
     return s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "")
@@ -193,6 +193,7 @@
     f.slug.value = p ? p.slug : "";
     f.summary.value = p ? p.summary : "";
     f.body.value = p ? p.body : "";
+    f.coverAlt.value = p ? p.coverAlt || "" : "";
     setStatus(p ? p.status : "draft");
     setCover(p ? p.cover : null);
     updateCount();
@@ -253,6 +254,7 @@
       summary: f.summary.value,
       body: f.body.value,
       cover: state.cover,
+      coverAlt: f.coverAlt.value,
       status: getStatus(),
     })
       .then(function (data) {
