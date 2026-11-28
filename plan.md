@@ -17,6 +17,61 @@ The Miro board shows the landing page 1:1 with the reasons behind each design ch
 - [x] SEO pass: www URLs everywhere, keyword-first titles (dialer management, dialer admin), descriptions under 160 characters, dialer admin FAQ, brand name variants in structured data, PNG logo
 - [x] First post: Predictive vs. Power Dialer (SEO-optimised, FAQ structured data)
 
+## Conversion and retention plan (top priority)
+
+Goal: more visitors stay, reach the audit form and book a call. Also on the Miro board, in the Improvement Plans box inside the Website frame.
+
+What the first 30 days of analytics say (46 visits, so a direction, not proof):
+
+- 80% of visits come from Facebook and 85% are on phones.
+- 91% leave after one page; the average visit is 17 seconds.
+- The home page is scrolled only 16%: just 3 of 46 visits reached the audit form.
+- 1 lead, 0 booked calls. Most visits come from Egypt, which is not our market.
+
+Targets (now → goal): bounce rate 91% → under 60% · average visit 17 s → over 1 min · saw the audit form 7% → 1 in 3 · visits that become leads 2% → 4% · leads that book a call 0 of 1 → half · returning visitors 0 → 1 in 10 within 3 months.
+
+### 1. Measure the right people
+
+- [ ] Target Facebook ads at call center owners in the US, UK and Canada.
+- [ ] Tag every ad link with `utm_campaign` so each ad shows in the analytics filters.
+- [ ] Keep our own visits out: log in to the admin before testing the site.
+- [ ] One landing page per ad, saying the same thing as the ad.
+
+### 2. Win the first 5 seconds on phones
+
+- [ ] Sticky "Free audit" bar at the bottom of the screen on phones.
+- [ ] Shorter phone hero: headline, one line and the button, without scrolling.
+- [ ] Show the 3 problems as tappable cards right under the hero.
+- [ ] Check load speed inside the Facebook app browser; aim for under 2 seconds.
+
+### 3. Make asking easy
+
+- [ ] Short first step: name, WhatsApp or email, and dialer. The rest later.
+- [ ] WhatsApp chat button for phone visitors.
+- [ ] A "Get your free audit" button after every section, not only at the end.
+- [ ] Confirmation email: what happens next, plus the booking link.
+
+### 4. Show proof
+
+- [ ] 1 or 2 client results with numbers (DIDs cut, money saved).
+- [ ] A picture of a sample weekly report.
+- [ ] Keeper faces and names on the home page.
+- [ ] A no-risk line by every button: free, no access needed, no contract.
+
+### 5. Catch people who are not ready yet (retention)
+
+- [ ] Free DID calculator: "How many numbers do you really need?"
+- [ ] Dialer health checklist in exchange for an email.
+- [ ] Retarget visitors and form starters with Meta ads.
+- [ ] One guide a week, shared on LinkedIn, Facebook and Telegram.
+
+### 6. Test one change at a time
+
+- [ ] 2 weeks per change, compared in Admin > Analytics.
+- [ ] Filter Facebook + Mobile to see the real audience.
+- [ ] Watch bounce, saw the form, leads and booked calls.
+- [ ] Keep what wins, undo what does not.
+
 ## 0. Admin panel next steps
 
 - [x] MongoDB Atlas and the admin login set up in Vercel (2026-11-28). Next: write more posts.
