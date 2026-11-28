@@ -24,4 +24,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://dialkeepers.pro/sitemap.xml
+Sitemap: https://www.dialkeepers.pro/sitemap.xml

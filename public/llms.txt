@@ -1,12 +1,14 @@
 # Dialkeepers
 
-> Dialkeepers manages outbound dialers for small call centers, so owners stop wasting money on extra phone numbers (DIDs) and data. Keepers (dialer admins based in Egypt) audit your numbers, data and dialing, fix the cause, keep it running day to day, reply within 15 minutes and send a weekly performance report. The first step is a free dialer audit call.
+> Dialkeepers is a dialer management company: outsourced dialer admins for small call centers, so owners stop wasting money on extra phone numbers (DIDs) and data. Keepers (dialer admins based in Egypt) audit your numbers, data and dialing, fix the cause, keep it running day to day, reply within 15 minutes and send a weekly performance report. The first step is a free dialer audit call.
+
+Also written as: Dial Keepers, DialKeepers, Dialkeeper, Dial Keeper, Dialer Keepers, Dialer Keeper, Dial-Keepers. Website: www.dialkeepers.pro
 
 ## Services
 
-- [Managing Your Dialer](https://dialkeepers.pro/): the core service. Keepers run your dialer for you: DIDs, data, dialing speed, a 15-minute response SLA and a weekly report.
-- [AI Automation](https://dialkeepers.pro/ai-automation): we find the repetitive work a call center does by hand and build AI automations that do it, on the client's own accounts and AI keys. Examples: AI Leads Auto Qualifier (scores new leads and sends only qualified ones to the dialer), AI Agent Coach (listens to random calls through the day, warns you when an agent goes off track and builds a training plan per agent) and AI Daily Report (a plain-English summary of dialer numbers in Telegram or Slack). A person approves before anything changes. One-time setup fee per automation plus monthly support.
-- [Build Your CRM](https://dialkeepers.pro/build-your-crm): an automated Google Sheet (dialer exports load in, follow-up reminders, a dashboard tab) or a custom CRM (own login and roles, pipeline stages, dialer webhooks or API, reports). One-time setup fee plus monthly support.
+- [Managing Your Dialer](https://www.dialkeepers.pro/): the core service. Keepers run your dialer for you: DIDs, data, dialing speed, a 15-minute response SLA and a weekly report.
+- [AI Automation](https://www.dialkeepers.pro/ai-automation): we find the repetitive work a call center does by hand and build AI automations that do it, on the client's own accounts and AI keys. Examples: AI Leads Auto Qualifier (scores new leads and sends only qualified ones to the dialer), AI Agent Coach (listens to random calls through the day, warns you when an agent goes off track and builds a training plan per agent) and AI Daily Report (a plain-English summary of dialer numbers in Telegram or Slack). A person approves before anything changes. One-time setup fee per automation plus monthly support.
+- [Build Your CRM](https://www.dialkeepers.pro/build-your-crm): an automated Google Sheet (dialer exports load in, follow-up reminders, a dashboard tab) or a custom CRM (own login and roles, pipeline stages, dialer webhooks or API, reports). One-time setup fee plus monthly support.
 
 Each service can be bought on its own. The free call is where we find out which one fits.
 
@@ -42,9 +44,9 @@ Quoted after the audit call, based on your dialer, number of seats and what need
 
 ## Links
 
-- [Website](https://dialkeepers.pro/): full details and FAQ
-- [Free dialer audit](https://dialkeepers.pro/#book): request form
-- [AI Automation](https://dialkeepers.pro/ai-automation)
-- [Build Your CRM](https://dialkeepers.pro/build-your-crm)
-- [About](https://dialkeepers.pro/about)
-- [Blog](https://dialkeepers.pro/blog): guides for call center owners
+- [Website](https://www.dialkeepers.pro/): full details and FAQ
+- [Free dialer audit](https://www.dialkeepers.pro/#book): request form
+- [AI Automation](https://www.dialkeepers.pro/ai-automation)
+- [Build Your CRM](https://www.dialkeepers.pro/build-your-crm)
+- [About](https://www.dialkeepers.pro/about)
+- [Blog](https://www.dialkeepers.pro/blog): guides for call center owners
