@@ -872,3 +872,62 @@ body.admin {
     grid-row: 2;
   }
 }
+
+/* ---------- Admin on phones: a compact top bar, list actions that wrap ---------- */
+@media (max-width: 760px) {
+  .shell {
+    grid-template-rows: auto 1fr;
+  }
+  .side {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "brand foot" "nav nav";
+    gap: 10px 12px;
+    padding: 12px 14px;
+  }
+  .side .brand {
+    grid-area: brand;
+    padding: 0;
+  }
+  .side nav {
+    grid-area: nav;
+  }
+  .side nav ul {
+    gap: 6px;
+  }
+  .side nav a {
+    padding: 9px 14px;
+  }
+  .side-foot {
+    grid-area: foot;
+    justify-self: end;
+    gap: 4px;
+  }
+  .side-foot a,
+  .side-foot button {
+    width: auto;
+    padding: 8px 10px;
+    white-space: nowrap;
+    font-size: 0.9rem;
+  }
+  .side-foot a span {
+    margin-left: 6px;
+  }
+  .posts th,
+  .posts td {
+    padding: 12px 14px;
+  }
+  .posts .row-actions {
+    white-space: normal;
+  }
+  .row-actions > *,
+  .row-actions > * + * {
+    display: inline-block;
+    margin: 0 14px 0 0;
+    padding: 6px 0;
+  }
+  .posts th:nth-child(2),
+  .posts td:nth-child(2) {
+    display: none;
+  }
+}

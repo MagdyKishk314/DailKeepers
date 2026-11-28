@@ -1124,7 +1124,7 @@ h3 {
   color: var(--muted);
 }
 .booking-frame {
-  min-width: 320px;
+  min-width: min(320px, 100%);
   height: 700px;
   margin-top: 20px;
   border-radius: var(--r-m);
@@ -1759,4 +1759,34 @@ main .empty {
 .consent a {
   color: inherit;
   text-underline-offset: 3px;
+}
+
+/* ---------- Phones: one "Menu" button holds the services, About and Blog ---------- */
+.lbl-narrow,
+.menu-extra {
+  display: none;
+}
+.strip-tools .all {
+  display: inline-block;
+  padding: 12px 4px;
+}
+@media (max-width: 600px) {
+  .lbl-wide,
+  .topbar .nav-links > li:not(.has-menu) {
+    display: none;
+  }
+  .lbl-narrow {
+    display: inline;
+  }
+  .menu-extra {
+    display: block;
+  }
+  .menu li:not(.menu-extra) + .menu-extra {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid var(--rule);
+  }
+  .topbar .nav-links {
+    justify-content: center;
+  }
 }
