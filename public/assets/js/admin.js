@@ -42,7 +42,7 @@
   function showLogin() {
     $("shell").hidden = true;
     $("login").hidden = false;
-    $("password").focus();
+    $($("username").value ? "password" : "username").focus();
   }
 
   $("login-form").addEventListener("submit", function (e) {
@@ -50,7 +50,7 @@
     var btn = e.target.querySelector("button");
     btn.disabled = true;
     say($("login-msg"), "");
-    api("login", { password: $("password").value })
+    api("login", { username: $("username").value, password: $("password").value })
       .then(function () {
         $("password").value = "";
         $("login").hidden = true;
@@ -423,7 +423,7 @@
       if (data.admin) route();
       else {
         showLogin();
-        if (!data.configured) say($("login-msg"), "The admin password is not set up yet. Set ADMIN_PASSWORD (at least 12 characters).", "error");
+        if (!data.configured) say($("login-msg"), "The admin login is not set up yet. Set ADMIN_USERNAME and ADMIN_PASSWORD (at least 12 characters).", "error");
       }
     },
     function (err) {

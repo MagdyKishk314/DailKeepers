@@ -27,12 +27,12 @@ If you change the header, footer or tracking scripts, change them in the static 
 
 ## Writing posts
 
-Go to `/admin` and log in with `ADMIN_PASSWORD`. Posts are written in Markdown. Use **Heading** for section headings, and **Image** to upload a picture into the post. Large images are shrunk in the browser before upload. A post is only public once its status is **Published**. Published changes appear on the site within about a minute.
+Go to `/admin` and log in with `ADMIN_USERNAME` and `ADMIN_PASSWORD`. Posts are written in Markdown. Use **Heading** for section headings, and **Image** to upload a picture into the post. Large images are shrunk in the browser before upload. A post is only public once its status is **Published**. Published changes appear on the site within about a minute.
 
 ## Deploy to Vercel
 
-1. **MongoDB:** in the Vercel project, open Storage (or the Marketplace), add **MongoDB Atlas** (free tier) and connect it to the project. This sets `MONGODB_URI`. If you create the Atlas cluster yourself instead, allow access from anywhere (`0.0.0.0/0`) under Network Access, because Vercel has no fixed IP.
+1. **MongoDB:** either add **MongoDB Atlas** from Vercel's Marketplace (it sets `MONGODB_URI` for you), or use your own Atlas cluster: set `MONGODB_URI` to the cluster address (`mongodb+srv://cluster0.xxxxx.mongodb.net/`) and `MONGODB_USER` / `MONGODB_PASS` to the database user. With your own cluster, allow access from anywhere (`0.0.0.0/0`) under Network Access, because Vercel has no fixed IP.
 2. **Environment variables:** under Settings > Environment Variables, add:
-   - `ADMIN_PASSWORD`: a long password, at least 12 characters.
+   - `ADMIN_USERNAME` and `ADMIN_PASSWORD`: the admin login. The password needs at least 12 characters.
    - `SMTP_USER`, `SMTP_PASS` and `LEAD_EMAIL_TO`, for the audit form. For Gmail, `SMTP_PASS` must be an App Password.
 3. **Redeploy** so the new variables are picked up.
