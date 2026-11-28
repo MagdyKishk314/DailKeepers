@@ -11,7 +11,9 @@ Ideas for improving dialkeepers.pro, in rough priority order. Tick items off as 
 - [x] Meta Pixel on all pages, with a "Lead" event on form submit
 - [x] Vercel Web Analytics on all pages
 - [x] Blog (/blog) with a "From the blog" slider on the service pages, stored in MongoDB; the sitemap lists posts automatically
-- [x] Admin panel (/admin): one password, write, edit, delete and publish posts, with image uploads
+- [x] Admin panel (/admin): username and password, write, edit, delete and publish posts, with image uploads
+- [x] SEO pass: www URLs everywhere, keyword-first titles (dialer management, dialer admin), descriptions under 160 characters, dialer admin FAQ, brand name variants in structured data, PNG logo
+- [x] First post: Predictive vs. Power Dialer (SEO-optimised, FAQ structured data)
 
 ## 0. Admin panel next steps
 
@@ -46,7 +48,8 @@ Ideas for improving dialkeepers.pro, in rough priority order. Tick items off as 
 
 ### Setup
 
-- [ ] Add the site to Google Search Console and submit the sitemap.
+- [ ] Add the site to Google Search Console (the www.dialkeepers.pro property) and submit https://www.dialkeepers.pro/sitemap.xml.
+- [ ] Search Console: request indexing for the home page and /blog/predictive-vs-power-dialer.
 - [ ] Add the site to Bing Webmaster Tools. Bing also feeds ChatGPT search and Copilot.
 - [ ] Make sure dialkeepers.pro and www.dialkeepers.pro end up on the same address (Vercel domain settings).
 - [ ] After 2–3 weeks, use the Search Console "Queries" report to pick the next pages to write.
@@ -67,7 +70,8 @@ One solid page a week beats ten thin ones. Pages that differ only by the dialer 
 
 ### Trust signals
 
-- [ ] Set up a Google Business Profile and ask clients for reviews.
+- [ ] Set up a Google Business Profile named "Dialkeepers" and ask clients for reviews.
+- [ ] Create a LinkedIn company page "Dialkeepers" and add it (and any other profiles) to the Organization `sameAs` list on the home page. This is the strongest signal for brand searches like "Dial Keepers".
 - [ ] Get listed on Clutch or G2, and in the partner directories some dialer companies run.
 - [ ] Link a founder LinkedIn profile from the About page, with a real name and photo.
 - [ ] Add results and reviews to the pages once we have them.
