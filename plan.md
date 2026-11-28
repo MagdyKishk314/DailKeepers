@@ -1,0 +1,87 @@
+# Dialkeepers website: improvement plan
+
+Ideas for improving dialkeepers.pro, in rough priority order. Tick items off as they ship and add new ideas to the backlog at the end.
+
+## Done
+
+- [x] Pages: Home (Managing Your Dialer), AI Automation, Build Your CRM, About
+- [x] Audit form emails leads, then opens Calendly to book
+- [x] Structured data (Organization, Service, FAQ, Breadcrumbs), sitemap, robots.txt, llms.txt, social share image
+- [x] Accessible, semantic HTML
+- [x] Meta Pixel on all pages, with a "Lead" event on form submit
+- [x] Vercel Web Analytics on all pages
+
+## 1. Capture and measure every lead (now)
+
+- [ ] Send a test audit request on the live site. Confirm it reaches Gmail and that "Lead" shows in Meta Test Events. This also confirms the SMTP env vars are set in Vercel.
+- [ ] Turn Web Analytics on in the Vercel dashboard and check that visits appear.
+- [ ] Fire a Meta "Schedule" event when someone books in Calendly. A booked call is worth more to ads than a filled form.
+- [ ] Add a cookie consent banner before running ads to EU or UK visitors.
+
+## 2. Show proof
+
+- [ ] One or two client results with real numbers, e.g. "cut DIDs from 120 to 45, saved $X a month". Anonymised is fine.
+- [ ] A sample weekly report on the home page.
+- [ ] Demos on the service pages: an Agent Coach training plan (AI Automation) and a Sheet CRM template (Build Your CRM).
+- [ ] A "who you'll work with" section on About, with real names and photos of the Keepers.
+
+## 3. Make booking easier
+
+- [ ] Make phone and seats optional, or move them into Calendly's questions. Compare lead numbers over 2–3 weeks.
+- [ ] Test showing a "from $X/month" price.
+
+## 4. SEO
+
+### Setup
+
+- [ ] Add the site to Google Search Console and submit the sitemap.
+- [ ] Add the site to Bing Webmaster Tools. Bing also feeds ChatGPT search and Copilot.
+- [ ] Make sure dialkeepers.pro and www.dialkeepers.pro end up on the same address (Vercel domain settings).
+- [ ] After 2–3 weeks, use the Search Console "Queries" report to pick the next pages to write.
+
+### Content
+
+One solid page a week beats ten thin ones. Pages that differ only by the dialer name can hurt the whole site.
+
+- [ ] **Dialer pages:** "[dialer] management / support / admin", each covering that dialer's common problems, how we fix them, an FAQ and the audit form.
+  - Start with the 3 dialers clients use most, out of: ReadyMode, Convoso, VICIdial, CallTools, GoHighLevel, Enzo.
+- [ ] **Problem guides:** each answers one question and links to the free audit.
+  - "Why are my numbers flagged as spam?"
+  - "Best dial ratio for a predictive dialer"
+  - "How often to recycle leads"
+  - "How many DIDs per agent?"
+  - "Low contact rate: causes and fixes"
+- [ ] **Pages for the other services:** e.g. "AI call scoring for call centers" and "Google Sheets CRM for call centers".
+
+### Trust signals
+
+- [ ] Set up a Google Business Profile and ask clients for reviews.
+- [ ] Get listed on Clutch or G2, and in the partner directories some dialer companies run.
+- [ ] Link a founder LinkedIn profile from the About page, with a real name and photo.
+- [ ] Add results and reviews to the pages once we have them.
+
+### AI answers (ChatGPT, Perplexity, Google AI Overviews)
+
+- [ ] Start each guide with a short, direct answer, then explain.
+- [ ] Use specific numbers and facts ("rest a flagged DID for 30 days"), which AI answers quote more often.
+- [ ] Keep llms.txt updated as pages are added.
+
+## 5. Housekeeping
+
+- [ ] Once the site passes about 10 pages, add a small build step so the header, footer and sitemap are generated in one place, and guides can be written in Markdown.
+- [ ] Run Lighthouse and fix what it flags.
+- [ ] Host the fonts on the site instead of loading them from Google.
+
+## What we need from the business
+
+- Client results with numbers (for proof and case studies)
+- A real weekly report example (anonymised)
+- Team names and photos
+- Which dialers clients use most, and the common problems on each
+- A decision on showing a starting price
+
+## Backlog
+
+Add new ideas here.
+
+- Hide Calendly's cookie banner (`hide_gdpr_banner=1`) if it clashes with our own consent banner.
