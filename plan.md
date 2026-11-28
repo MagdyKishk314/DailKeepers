@@ -66,6 +66,17 @@ Targets (now → goal): bounce rate 91% → under 60% · average visit 17 s → 
 - [ ] Retarget visitors and form starters with Meta ads.
 - [ ] One guide a week, shared on LinkedIn, Facebook and Telegram.
 
+### 7. Page speed (target: page shows in under 0.5 s)
+
+Measured with Lighthouse (phone test = slow 4G and a mid-range phone). Before → after, median of 4 runs: blocking time 5.2 s → 2.4 s, speed index 5.9 s → 4.2 s. Desktop: first paint 0.3 s, main content 0.6 s.
+
+- [x] Hero shows instantly (its fade-in kept phones busy ~1.4 s).
+- [x] Endless animations start after the page loads; the moving line is still on phones.
+- [x] Cheaper effects: dot pulse via transform/opacity, logo-row edge fade via overlays, solid top bar on phones.
+- [x] Home page cached at Vercel's edge (fresh on every deploy); fonts cached 1 year, images 30 days.
+- [ ] Inline the CSS in the home page and trim the fonts, to cut first paint on slow 4G phones (now ~1.6 s, set by the network).
+- [ ] Facebook ads link to https://www.dialkeepers.pro directly (the non-www address adds a redirect).
+
 ### 6. Test one change at a time
 
 - [ ] 2 weeks per change, compared in Admin > Analytics.
