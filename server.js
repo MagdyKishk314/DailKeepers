@@ -7,6 +7,7 @@ import path from "node:path";
 import { handleLead } from "./lib/lead.js";
 import { handleBlog, handlePosts, handleImage, handleSitemap } from "./lib/blog.js";
 import { handleAdmin } from "./lib/admin.js";
+import { handleCollect } from "./lib/analytics.js";
 import { credentialsAreSet } from "./lib/auth.js";
 import { db } from "./lib/db.js";
 
@@ -34,6 +35,7 @@ const API = {
   "/api/lead": handleLead,
   "/api/posts": handlePosts,
   "/api/admin": handleAdmin,
+  "/api/collect": handleCollect,
 };
 
 // Page routes. Each returns [handler, extra query params].

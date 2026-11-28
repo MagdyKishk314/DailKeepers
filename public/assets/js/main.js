@@ -242,12 +242,20 @@
 
   var CALENDLY_JS ="https://assets.calendly.com/assets/external/widget.js";
 
+  // Calendly tells the page when a call is booked: record it in our analytics and for Meta ads.
+  window.addEventListener("message", function (e) {
+    if (e.origin !== "https://calendly.com" || !e.data || e.data.event !== "calendly.event_scheduled") return;
+    if (window.dkTrack) window.dkTrack("booked");
+    if (window.fbq) window.fbq("track", "Schedule");
+  });
+
   function showBooking(lead) {
     var booking = document.getElementById("booking");
     var frame = document.getElementById("booking-frame");
     if (!booking || !frame) return;
     // Tell the Meta Pixel a lead came in.
     if (window.fbq) window.fbq("track", "Lead");
+    if (window.dkTrack) window.dkTrack("lead");
     form.hidden = true;
     booking.hidden = false;
     var heading = document.getElementById("booking-h");

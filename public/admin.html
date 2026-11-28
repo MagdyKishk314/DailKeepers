@@ -41,8 +41,8 @@
     <a class="brand" href="/" aria-label="Dialkeepers website"><svg viewBox="0 0 72 64" aria-hidden="true"><use href="#logo"/></svg><span>Dialkeepers</span></a>
     <nav aria-label="Admin">
       <ul>
-        <li><a href="#/posts" aria-current="page">Blog</a></li>
-        <li><span class="soon" aria-disabled="true">Analytics <small>Soon</small></span></li>
+        <li><a href="#/analytics" data-nav="analytics">Analytics</a></li>
+        <li><a href="#/posts" data-nav="posts">Blog</a></li>
       </ul>
     </nav>
     <div class="side-foot">
@@ -52,6 +52,57 @@
   </aside>
 
   <main class="content on-light" id="main" tabindex="-1">
+
+    <!-- Analytics -->
+    <section id="view-analytics" hidden aria-labelledby="h-analytics">
+      <div class="bar">
+        <div>
+          <h1 id="h-analytics">Analytics</h1>
+          <p class="live" id="a-live" role="status"></p>
+        </div>
+        <div class="bar-tools">
+          <a class="btn btn-quiet btn-small" id="a-clarity" href="#" target="_blank" rel="noopener" hidden>Heatmaps &amp; recordings <span aria-hidden="true">&nearr;</span></a>
+          <div class="seg" role="radiogroup" aria-label="Date range" id="a-range">
+            <button type="button" role="radio" data-range="today" aria-checked="false">Today</button>
+            <button type="button" role="radio" data-range="7d" aria-checked="false">7 days</button>
+            <button type="button" role="radio" data-range="30d" aria-checked="true">30 days</button>
+            <button type="button" role="radio" data-range="90d" aria-checked="false">90 days</button>
+            <button type="button" role="radio" data-range="12m" aria-checked="false">12 months</button>
+          </div>
+        </div>
+      </div>
+      <p class="msg" id="a-msg" role="status"></p>
+
+      <div id="a-body" hidden>
+        <ul class="kpis" id="a-kpis"></ul>
+
+        <section class="card" aria-labelledby="h-trend">
+          <div class="card-head">
+            <h2 id="h-trend">Over time</h2>
+            <div class="seg seg-small" role="radiogroup" aria-label="Metric" id="a-metric">
+              <button type="button" role="radio" data-metric="visitors" aria-checked="true">Visitors</button>
+              <button type="button" role="radio" data-metric="pageviews" aria-checked="false">Page views</button>
+              <button type="button" role="radio" data-metric="leads" aria-checked="false">Leads</button>
+            </div>
+          </div>
+          <div class="chart" id="a-chart"></div>
+          <details class="table-toggle"><summary>Show as table</summary><div id="a-chart-table"></div></details>
+        </section>
+
+        <div class="cards">
+          <section class="card" aria-labelledby="h-funnel"><h2 id="h-funnel">Audit form funnel</h2><p class="card-sub">Visits that reached each step.</p><div id="a-funnel"></div></section>
+          <section class="card" aria-labelledby="h-sources"><h2 id="h-sources">Where visitors come from</h2><div id="a-sources"></div></section>
+          <section class="card card-wide" aria-labelledby="h-pages"><h2 id="h-pages">Pages</h2><div id="a-pages"></div></section>
+          <section class="card" aria-labelledby="h-entries"><h2 id="h-entries">First page of the visit</h2><div id="a-entries"></div></section>
+          <section class="card" aria-labelledby="h-exits"><h2 id="h-exits">Last page before leaving</h2><div id="a-exits"></div></section>
+          <section class="card" aria-labelledby="h-flows"><h2 id="h-flows">How people move between pages</h2><div id="a-flows"></div></section>
+          <section class="card" aria-labelledby="h-clicks"><h2 id="h-clicks">What people click</h2><div id="a-clicks"></div></section>
+          <section class="card" aria-labelledby="h-countries"><h2 id="h-countries">Countries</h2><div id="a-countries"></div></section>
+          <section class="card" aria-labelledby="h-devices"><h2 id="h-devices">Devices and browsers</h2><div id="a-devices"></div></section>
+          <section class="card card-wide" aria-labelledby="h-recent"><h2 id="h-recent">Recent visits</h2><p class="card-sub">Each visit's path through the site, newest first.</p><div id="a-recent"></div></section>
+        </div>
+      </div>
+    </section>
 
     <!-- Post list -->
     <section id="view-posts" hidden aria-labelledby="h-posts">
@@ -152,6 +203,7 @@
   </main>
 </div>
 
+<script src="/assets/js/admin-analytics.js" defer></script>
 <script src="/assets/js/admin.js" defer></script>
 </body>
 </html>

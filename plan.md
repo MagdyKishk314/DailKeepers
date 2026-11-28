@@ -18,18 +18,19 @@ Ideas for improving dialkeepers.pro, in rough priority order. Tick items off as 
 ## 0. Admin panel next steps
 
 - [ ] Set up MongoDB Atlas and `ADMIN_PASSWORD` in Vercel (see README), then write the first real posts.
-- [ ] **Analytics page in the admin:** visitors, where they come from, which pages they visit, how they move through the site and what they click.
-  - Pageviews and sources could come from Vercel Web Analytics (its API) or our own tracking stored in MongoDB.
-  - Clicks, scroll depth and session paths need our own small tracker, or a tool like Microsoft Clarity (free heatmaps and recordings).
-  - Decide: build it ourselves vs. embed Clarity. Either way, add the cookie consent banner first.
+- [x] **Analytics page in the admin** (built 2026-11-28): visitors, sources, pages, journeys, clicks, scroll, form funnel, countries, devices; Microsoft Clarity for heatmaps and recordings.
 - [ ] Clean up images that were uploaded but never saved into a post.
 - [ ] Optional: schedule posts for a future date, and post categories or tags once there are 10+ posts.
 
 ## 1. Capture and measure every lead (now)
 
+- [ ] Create a Microsoft Clarity project and add `CLARITY_ID` in Vercel.
+- [ ] Meta Pixel still loads before cookie consent for EU/UK visitors. Gate it behind the consent banner before running ads there.
+- [ ] Add a short privacy policy page and link it from the cookie banner and footer.
+
 - [ ] Send a test audit request on the live site. Confirm it reaches Gmail and that "Lead" shows in Meta Test Events. This also confirms the SMTP env vars are set in Vercel.
 - [ ] Turn Web Analytics on in the Vercel dashboard and check that visits appear.
-- [ ] Fire a Meta "Schedule" event when someone books in Calendly. A booked call is worth more to ads than a filled form.
+- [x] Fire a Meta "Schedule" event when someone books in Calendly.
 - [ ] Add a cookie consent banner before running ads to EU or UK visitors.
 
 ## 2. Show proof

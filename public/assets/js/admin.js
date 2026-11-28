@@ -71,12 +71,21 @@
 
   // ---------- Routing ----------
   function route() {
-    var hash = location.hash || "#/posts";
+    var hash = location.hash || "#/analytics";
     $("shell").hidden = false;
+    $("view-analytics").hidden = true;
     $("view-posts").hidden = true;
     $("view-edit").hidden = true;
     var m = hash.match(/^#\/edit\/([a-f0-9]{24})$/);
-    if (hash === "#/new") openEditor(null);
+    var section = hash === "#/analytics" ? "analytics" : "posts";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"), function (a) {
+      if (a.getAttribute("data-nav") === section) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    if (hash === "#/analytics") {
+      $("view-analytics").hidden = false;
+      window.dkAnalytics.show(api);
+    } else if (hash === "#/new") openEditor(null);
     else if (m) openEditor(m[1]);
     else showPosts();
   }

@@ -1716,3 +1716,30 @@ main .empty {
     transform: none;
   }
 }
+
+/* ---------- Cookie choice (EU/EEA/UK/CH visitors only, shown by track.js) ---------- */
+.consent {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  max-width: 760px;
+  margin-inline: auto;
+  padding: 18px 22px;
+  border-radius: var(--r-m);
+  box-shadow: 0 12px 40px rgba(10, 24, 38, 0.35);
+}
+.consent p {
+  flex: 1 1 320px;
+  font-size: 0.95rem;
+}
+.consent-actions {
+  display: flex;
+  gap: 10px;
+}
