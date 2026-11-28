@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin | Dialkeepers</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A1826">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/styles.css">
+<link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="admin">
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="logo" viewBox="0 0 72 64">
+    <path class="logo-d" d="M8 0H32A32 32 0 0 1 32 64H8A8 8 0 0 1 0 56V8A8 8 0 0 1 8 0Z"/>
+    <path class="logo-k" d="M28 20a7 7 0 0 1 3.4 13.1L35 47H21l3.6-13.9A7 7 0 0 1 28 20Z"/>
+    <circle cx="64" cy="8" r="7" fill="#12A36B"/>
+  </symbol>
+</svg>
+
+<!-- Login -->
+<main class="login on-navy" id="login" hidden>
+  <form class="login-card on-light" id="login-form">
+    <span class="brand"><svg viewBox="0 0 72 64" aria-hidden="true"><use href="#logo"/></svg><span>Dialkeepers</span></span>
+    <h1>Admin</h1>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <p class="msg" id="login-msg" role="alert"></p>
+    <button class="btn" type="submit">Log in</button>
+  </form>
+</main>
+
+<!-- Panel -->
+<div class="shell" id="shell" hidden>
+  <aside class="side on-navy">
+    <a class="brand" href="/" aria-label="Dialkeepers website"><svg viewBox="0 0 72 64" aria-hidden="true"><use href="#logo"/></svg><span>Dialkeepers</span></a>
+    <nav aria-label="Admin">
+      <ul>
+        <li><a href="#/posts" aria-current="page">Blog</a></li>
+        <li><span class="soon" aria-disabled="true">Analytics <small>Soon</small></span></li>
+      </ul>
+    </nav>
+    <div class="side-foot">
+      <a href="/" target="_blank" rel="noopener">View site <span aria-hidden="true">&nearr;</span></a>
+      <button type="button" id="logout">Log out</button>
+    </div>
+  </aside>
+
+  <main class="content on-light" id="main" tabindex="-1">
+
+    <!-- Post list -->
+    <section id="view-posts" hidden aria-labelledby="h-posts">
+      <div class="bar">
+        <h1 id="h-posts">Blog posts</h1>
+        <a class="btn" href="#/new">New post</a>
+      </div>
+      <p class="msg" id="posts-msg" role="status"></p>
+      <div class="table-wrap">
+        <table class="posts">
+          <thead><tr><th scope="col">Title</th><th scope="col">Status</th><th scope="col">Updated</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+          <tbody id="posts-body"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="posts-empty" hidden>No posts yet. <a href="#/new">Write the first one.</a></p>
+    </section>
+
+    <!-- Editor -->
+    <section id="view-edit" hidden aria-labelledby="h-edit">
+      <p class="back"><a href="#/posts"><span aria-hidden="true">&larr;</span> All posts</a></p>
+      <div class="bar">
+        <h1 id="h-edit">New post</h1>
+        <a class="view-link" id="view-link" href="#" target="_blank" rel="noopener" hidden>View on site <span aria-hidden="true">&nearr;</span></a>
+      </div>
+
+      <form class="editor" id="editor" novalidate>
+        <div class="editor-main">
+          <div class="field">
+            <label for="f-title">Title</label>
+            <input id="f-title" name="title" maxlength="200" required>
+          </div>
+
+          <div class="field">
+            <div class="body-head">
+              <label for="f-body" id="l-body">Content</label>
+              <div class="tabs" role="tablist" aria-label="Content view">
+                <button type="button" role="tab" id="tab-write" aria-selected="true" aria-controls="f-body">Write</button>
+                <button type="button" role="tab" id="tab-preview" aria-selected="false" aria-controls="preview">Preview</button>
+              </div>
+            </div>
+            <div class="toolbar" id="toolbar" role="toolbar" aria-label="Formatting" aria-controls="f-body">
+              <button type="button" data-md="heading">Heading</button>
+              <button type="button" data-md="bold" aria-label="Bold"><b aria-hidden="true">B</b></button>
+              <button type="button" data-md="link">Link</button>
+              <button type="button" data-md="list">List</button>
+              <button type="button" data-md="image">Image</button>
+              <input type="file" id="body-file" accept="image/*" hidden>
+            </div>
+            <textarea id="f-body" name="body" rows="22" aria-describedby="body-hint"></textarea>
+            <div class="prose preview" id="preview" role="tabpanel" aria-labelledby="tab-preview" tabindex="0" hidden></div>
+            <p class="hint" id="body-hint">Written in Markdown. <code>## Heading</code>, <code>**bold**</code>, <code>[link](https://…)</code>, <code>- list item</code>.</p>
+          </div>
+        </div>
+
+        <div class="editor-side">
+          <fieldset class="field status">
+            <legend>Status</legend>
+            <label><input type="radio" name="status" value="draft" checked> Draft</label>
+            <label><input type="radio" name="status" value="published"> Published</label>
+          </fieldset>
+
+          <div class="field">
+            <label for="f-slug">URL</label>
+            <div class="slug"><span>/blog/</span><input id="f-slug" name="slug" maxlength="80" pattern="[a-z0-9]+(-[a-z0-9]+)*" spellcheck="false" aria-describedby="slug-hint"></div>
+            <p class="hint" id="slug-hint">Lowercase letters, numbers and dashes. Changing it later breaks old links.</p>
+          </div>
+
+          <div class="field">
+            <label for="f-summary">Summary</label>
+            <textarea id="f-summary" name="summary" rows="4" maxlength="300" aria-describedby="summary-hint"></textarea>
+            <p class="hint" id="summary-hint">Shown on blog cards and in Google. <span id="summary-count">0</span>/300</p>
+          </div>
+
+          <div class="field">
+            <span class="label" id="l-cover">Cover image</span>
+            <div class="cover" id="cover-box">
+              <img id="cover-img" alt="" hidden>
+              <span class="cover-empty" id="cover-empty">No cover image</span>
+            </div>
+            <div class="cover-actions">
+              <label class="btn btn-quiet btn-small file-btn">Upload<input type="file" id="cover-file" accept="image/*" aria-describedby="l-cover"></label>
+              <button class="btn btn-quiet btn-small" type="button" id="cover-remove" hidden>Remove</button>
+            </div>
+          </div>
+
+          <p class="msg" id="edit-msg" role="status"></p>
+          <div class="save-row">
+            <button class="btn" type="submit" id="save">Save</button>
+            <button class="btn btn-quiet danger" type="button" id="delete" hidden>Delete</button>
+          </div>
+          <p class="hint">Published changes show on the site within about a minute.</p>
+        </div>
+      </form>
+    </section>
+  </main>
+</div>
+
+<script src="/assets/js/admin.js" defer></script>
+</body>
+</html>

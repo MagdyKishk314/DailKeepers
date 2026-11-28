@@ -47,3 +47,4 @@ Quoted after the audit call, based on your dialer, number of seats and what need
 - [AI Automation](https://dialkeepers.pro/ai-automation)
 - [Build Your CRM](https://dialkeepers.pro/build-your-crm)
 - [About](https://dialkeepers.pro/about)
+- [Blog](https://dialkeepers.pro/blog): guides for call center owners

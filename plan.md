@@ -10,6 +10,18 @@ Ideas for improving dialkeepers.pro, in rough priority order. Tick items off as 
 - [x] Accessible, semantic HTML
 - [x] Meta Pixel on all pages, with a "Lead" event on form submit
 - [x] Vercel Web Analytics on all pages
+- [x] Blog (/blog) with a "From the blog" slider on the service pages, stored in MongoDB; the sitemap lists posts automatically
+- [x] Admin panel (/admin): one password, write, edit, delete and publish posts, with image uploads
+
+## 0. Admin panel next steps
+
+- [ ] Set up MongoDB Atlas and `ADMIN_PASSWORD` in Vercel (see README), then write the first real posts.
+- [ ] **Analytics page in the admin:** visitors, where they come from, which pages they visit, how they move through the site and what they click.
+  - Pageviews and sources could come from Vercel Web Analytics (its API) or our own tracking stored in MongoDB.
+  - Clicks, scroll depth and session paths need our own small tracker, or a tool like Microsoft Clarity (free heatmaps and recordings).
+  - Decide: build it ourselves vs. embed Clarity. Either way, add the cookie consent banner first.
+- [ ] Clean up images that were uploaded but never saved into a post.
+- [ ] Optional: schedule posts for a future date, and post categories or tags once there are 10+ posts.
 
 ## 1. Capture and measure every lead (now)
 

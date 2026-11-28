@@ -165,7 +165,82 @@
 
   /* ---------- Booking: after the form is sent, swap it for the Calendly calendar ---------- */
   var CALENDLY_URL = "https://calendly.com/magdy314-work/free-audit?background_color=f7f5f0&primary_color=f2a33a";
-  var CALENDLY_JS = "https://assets.calendly.com/assets/external/widget.js";
+  // ---------- Blog slider on the landing pages ----------
+  // The section stays hidden until there are published posts to show.
+  var strip = document.querySelector("[data-blog-strip]");
+  if (strip && window.fetch) {
+    fetch("/api/posts?limit=8", { headers: { Accept: "application/json" } })
+      .then(function (res) {
+        return res.ok ? res.json() : { posts: [] };
+      })
+      .then(function (data) {
+        var posts = (data && data.posts) || [];
+        if (!posts.length) return;
+        var track = strip.querySelector(".strip-track");
+        posts.forEach(function (p) {
+          track.appendChild(blogCard(p));
+        });
+        strip.hidden = false;
+
+        var buttons = strip.querySelectorAll(".strip-btn");
+        var update = function () {
+          var max = track.scrollWidth - track.clientWidth;
+          buttons[0].disabled = track.scrollLeft <= 1;
+          buttons[1].disabled = track.scrollLeft >= max - 1;
+          buttons[0].hidden = buttons[1].hidden = max <= 1;
+        };
+        Array.prototype.forEach.call(buttons, function (btn) {
+          btn.addEventListener("click", function () {
+            var step = track.firstElementChild ? track.firstElementChild.offsetWidth + 24 : track.clientWidth;
+            track.scrollBy({ left: step * Number(btn.getAttribute("data-dir")) });
+          });
+        });
+        track.addEventListener("scroll", update, { passive: true });
+        window.addEventListener("resize", update);
+        update();
+      })
+      .catch(function () {});
+  }
+
+  function blogCard(p) {
+    var make = function (tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text) n.textContent = text;
+      return n;
+    };
+    var li = make("li");
+    var card = make("article", "post-card");
+    var media = make("div", "post-media" + (p.cover ? "" : " post-media-empty"));
+    if (p.cover) {
+      var img = make("img");
+      img.src = p.cover;
+      img.alt = "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      media.appendChild(img);
+    } else {
+      media.innerHTML = '<svg viewBox="0 0 72 64" aria-hidden="true"><use href="#logo"/></svg>';
+    }
+    var text = make("div", "post-text");
+    var date = make("p", "post-date");
+    var time = make("time", "", p.dateText);
+    time.setAttribute("datetime", p.date);
+    date.appendChild(time);
+    var h3 = make("h3");
+    var link = make("a", "", p.title);
+    link.href = p.url;
+    h3.appendChild(link);
+    text.appendChild(date);
+    text.appendChild(h3);
+    text.appendChild(make("p", "", p.summary));
+    card.appendChild(media);
+    card.appendChild(text);
+    li.appendChild(card);
+    return li;
+  }
+
+  var CALENDLY_JS ="https://assets.calendly.com/assets/external/widget.js";
 
   function showBooking(lead) {
     var booking = document.getElementById("booking");

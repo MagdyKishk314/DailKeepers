@@ -1,24 +1,38 @@
 # Dialkeepers website
 
-The site for [dialkeepers.pro](https://dialkeepers.pro). Plain HTML, CSS and JS in `public/`, plus a small Node server that emails the audit form to you.
+The site for [dialkeepers.pro](https://dialkeepers.pro). Plain HTML, CSS and JS in `public/`, a blog stored in MongoDB, an admin panel at `/admin`, and a small Node server that emails the audit form to you.
 
 ## Run locally
 
 ```bash
 npm install
-cp .env.example .env   # fill in SMTP_USER and SMTP_PASS
+cp .env.example .env   # fill in the values
 npm start              # http://localhost:3000
 ```
+
+Without `MONGODB_URI` the site still works. The blog shows a "short break" page and the slider stays hidden.
 
 ## Files
 
 | Path | What it is |
 | --- | --- |
-| `public/` | The website. Edit `index.html` to change the copy. |
-| `lead.js` | Handles the audit form (`POST /api/lead`) and emails it with Nodemailer. |
-| `server.js` | Local server: serves `public/` and calls `lead.js`. |
-| `api/lead.js` | The same form handler, as a Vercel function. |
+| `public/` | The static pages. Edit `index.html` to change the home page copy. |
+| `public/admin.html` | The admin panel: log in, then write, edit and delete blog posts. |
+| `lib/` | Server code: the audit form (`lead.js`), the blog pages (`blog.js`), the admin API (`admin.js`), login (`auth.js`), posts and images in MongoDB (`posts.js`, `images.js`, `db.js`) and the page shell for the blog (`layout.js`). |
+| `api/` | One small file per Vercel function. Each just points at the matching code in `lib/`. |
+| `vercel.json` | Rewrites `/blog`, `/blog/<slug>`, `/img/<id>` and `/sitemap.xml` to those functions. |
+| `server.js` | Local server. It follows `vercel.json`, so local and Vercel behave the same. |
+
+If you change the header, footer or tracking scripts, change them in the static pages **and** in `lib/layout.js`.
+
+## Writing posts
+
+Go to `/admin` and log in with `ADMIN_PASSWORD`. Posts are written in Markdown. Use **Heading** for section headings, and **Image** to upload a picture into the post. Large images are shrunk in the browser before upload. A post is only public once its status is **Published**. Published changes appear on the site within about a minute.
 
 ## Deploy to Vercel
 
-Import the repo at vercel.com/new. Add `SMTP_USER`, `SMTP_PASS` and `LEAD_EMAIL_TO` under Settings > Environment Variables, then deploy. For Gmail, `SMTP_PASS` must be an App Password.
+1. **MongoDB:** in the Vercel project, open Storage (or the Marketplace), add **MongoDB Atlas** (free tier) and connect it to the project. This sets `MONGODB_URI`. If you create the Atlas cluster yourself instead, allow access from anywhere (`0.0.0.0/0`) under Network Access, because Vercel has no fixed IP.
+2. **Environment variables:** under Settings > Environment Variables, add:
+   - `ADMIN_PASSWORD`: a long password, at least 12 characters.
+   - `SMTP_USER`, `SMTP_PASS` and `LEAD_EMAIL_TO`, for the audit form. For Gmail, `SMTP_PASS` must be an App Password.
+3. **Redeploy** so the new variables are picked up.

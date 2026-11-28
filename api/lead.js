@@ -1,2 +1,2 @@
-// Vercel function for POST /api/lead. Vercel serves public/ itself.
-export { handleLead as default } from "../lead.js";
+// POST /api/lead: the audit form.
+export { handleLead as default } from "../lib/lead.js";
