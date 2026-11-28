@@ -24,7 +24,7 @@ Ideas for improving dialkeepers.pro, in rough priority order. Tick items off as 
 
 ## 1. Capture and measure every lead (now)
 
-- [ ] Create a Microsoft Clarity project and add `CLARITY_ID` in Vercel.
+- [x] Microsoft Clarity connected (project zkqy7dj7s2).
 - [x] Meta Pixel waits for cookie consent in the EU/EEA/UK/CH.
 - [x] Privacy policy page (/privacy), linked from the footer and the cookie banner.
 - [ ] Set up the privacy@dialkeepers.pro mailbox (or change the address in public/privacy.html).
