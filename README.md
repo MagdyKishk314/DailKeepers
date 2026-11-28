@@ -21,7 +21,7 @@ Without `MONGODB_URI` the site still works. The blog shows a "short break" page 
 | `lib/` | Server code: the audit form (`lead.js`), the blog pages (`blog.js`), the admin API (`admin.js`), login (`auth.js`), posts and images in MongoDB (`posts.js`, `images.js`, `db.js`) and the page shell for the blog (`layout.js`). |
 | `api/` | One small file per Vercel function. Each just points at the matching code in `lib/`. |
 | `vercel.json` | Rewrites `/blog`, `/blog/<slug>`, `/img/<id>` and `/sitemap.xml` to those functions. |
-| `server.js` | Local server. It follows `vercel.json`, so local and Vercel behave the same. |
+| `server.js` | The app server. Vercel runs it, and `npm start` runs it locally. Its routes match the rewrites in `vercel.json`; keep the two in sync. |
 
 If you change the header, footer or tracking scripts, change them in the static pages **and** in `lib/layout.js`.
 
