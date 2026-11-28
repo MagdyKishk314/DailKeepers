@@ -2,6 +2,8 @@
 
 Ideas for improving dialkeepers.pro, in rough priority order. Tick items off as they ship and add new ideas to the backlog at the end.
 
+The Miro board has the same plan visually: chapter 9 Website (https://miro.com/app/board/uXjVEKf4fGM=/?moveToWidget=3458764691855900173).
+
 ## Done
 
 - [x] Pages: Home (Managing Your Dialer), AI Automation, Build Your CRM, About
@@ -17,7 +19,7 @@ Ideas for improving dialkeepers.pro, in rough priority order. Tick items off as 
 
 ## 0. Admin panel next steps
 
-- [ ] Set up MongoDB Atlas and `ADMIN_PASSWORD` in Vercel (see README), then write the first real posts.
+- [x] MongoDB Atlas and the admin login set up in Vercel (2026-11-28). Next: write more posts.
 - [x] **Analytics page in the admin** (built 2026-11-28): visitors, sources, pages, journeys, clicks, scroll, form funnel, countries, devices; Microsoft Clarity for heatmaps and recordings.
 - [ ] Clean up images that were uploaded but never saved into a post.
 - [ ] Optional: schedule posts for a future date, and post categories or tags once there are 10+ posts.
@@ -33,7 +35,7 @@ Ideas for improving dialkeepers.pro, in rough priority order. Tick items off as 
 - [ ] Send a test audit request on the live site. Confirm it reaches Gmail and that "Lead" shows in Meta Test Events. This also confirms the SMTP env vars are set in Vercel.
 - [ ] Turn Web Analytics on in the Vercel dashboard and check that visits appear.
 - [x] Fire a Meta "Schedule" event when someone books in Calendly.
-- [ ] Add a cookie consent banner before running ads to EU or UK visitors.
+- [x] Cookie consent banner for EU/EEA/UK/CH visitors.
 
 ## 2. Show proof
 
@@ -89,7 +91,7 @@ One solid page a week beats ten thin ones. Pages that differ only by the dialer 
 
 - [ ] Once the site passes about 10 pages, add a small build step so the header, footer and sitemap are generated in one place, and guides can be written in Markdown.
 - [ ] Run Lighthouse and fix what it flags.
-- [ ] Host the fonts on the site instead of loading them from Google.
+- [x] Fonts are hosted on the site.
 
 ## What we need from the business
 
