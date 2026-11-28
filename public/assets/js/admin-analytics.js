@@ -4,7 +4,28 @@ window.dkAnalytics = (function () {
   "use strict";
 
   var $ = function (id) { return document.getElementById(id); };
-  var state = { range: "30d", metric: "visitors", report: null, api: null, loading: 0 };
+  var state = { range: "30d", metric: "visitors", report: null, api: null, loading: 0, filters: {} };
+
+  // Filters, in the order they appear. Labels for the fixed choices.
+  var FILTERS = [
+    ["source", "Source"], ["campaign", "Campaign"], ["utmSource", "Ad source (utm)"], ["country", "Country"],
+    ["device", "Device"], ["browser", "Browser"], ["os", "System"], ["entry", "Landing page"], ["page", "Viewed page"],
+    ["duration", "Visit length"], ["visitor", "Visitor"], ["outcome", "Outcome"],
+  ];
+  var FIXED = {
+    duration: [["0-10s", "Under 10 seconds"], ["10-30s", "10 to 30 seconds"], ["30s-2m", "30 s to 2 min"], ["2-10m", "2 to 10 min"], ["10m+", "Over 10 min"]],
+    visitor: [["new", "New visitors"], ["returning", "Returning visitors"]],
+    outcome: [["form", "Started the form"], ["lead", "Sent the form"], ["booked", "Booked a call"], ["none", "Did not use the form"]],
+  };
+  function filterLabel(key, value) {
+    if (FIXED[key]) {
+      var hit = FIXED[key].filter(function (o) { return o[0] === value; })[0];
+      return hit ? hit[1] : value;
+    }
+    if (key === "country") return country(value);
+    if (key === "entry" || key === "page") return pageName(value);
+    return value;
+  }
   var tz = (Intl.DateTimeFormat().resolvedOptions().timeZone) || "UTC";
   var regionNames = window.Intl && Intl.DisplayNames ? new Intl.DisplayNames(["en"], { type: "region" }) : null;
 
@@ -167,17 +188,63 @@ window.dkAnalytics = (function () {
   }
 
   // A list where each row has a light bar showing its share of the largest row.
-  function bars(items, label, value, colName, emptyText) {
+  function bars(items, label, value, colName, emptyText, filterKey) {
     if (!items.length) return '<p class="none">' + (emptyText || "No data yet.") + "</p>";
     var max = Math.max.apply(null, items.map(value)) || 1;
     return '<table class="atable bars"><thead><tr><th scope="col">' + colName + '</th><th scope="col" class="num">Visits</th></tr></thead><tbody>' +
       items.map(function (it) {
         var w = Math.max(2, (value(it) / max) * 100);
-        return '<tr><td><div class="bar-cell"><span class="rowbar" style="width:' + w + '%"></span><span class="bar-label">' + label(it) + '</span></div></td><td class="num">' + num(value(it)) + "</td></tr>";
+        // A row's name is a button that filters the whole page to those visits.
+        var text = filterKey && state.filters[filterKey] !== it.key
+          ? '<button type="button" class="bar-label pick" data-fk="' + filterKey + '" data-fv="' + esc(it.key) + '" title="Show only these visits">' + label(it) + "</button>"
+          : '<span class="bar-label">' + label(it) + "</span>";
+        return '<tr><td><div class="bar-cell"><span class="rowbar" style="width:' + w + '%"></span>' + text + '</div></td><td class="num">' + num(value(it)) + "</td></tr>";
       }).join("") + "</tbody></table>";
   }
 
+  // ---------- Filters ----------
+  function renderFilters(r) {
+    var form = $("a-filters");
+    form.innerHTML = FILTERS.map(function (f) {
+      var key = f[0], cur = state.filters[key] || "";
+      var opts = FIXED[key] && key !== "duration"
+        ? FIXED[key].map(function (o) { return { key: o[0], label: o[1] }; })
+        : (r.options[key] || []).map(function (o) {
+            return { key: o.key, label: filterLabel(key, o.key) + " (" + num(o.count) + ")" };
+          });
+      if (cur && !opts.some(function (o) { return o.key === cur; })) opts.unshift({ key: cur, label: filterLabel(key, cur) + " (0)" });
+      if (!opts.length) return "";
+      return '<label class="filter' + (cur ? " on" : "") + '"><span>' + f[1] + '</span><select name="' + key + '"><option value="">All</option>' +
+        opts.map(function (o) {
+          return '<option value="' + esc(o.key) + '"' + (o.key === cur ? " selected" : "") + ">" + esc(o.label) + "</option>";
+        }).join("") + "</select></label>";
+    }).join("");
+    $("a-filter-box").hidden = false;
+
+    var active = FILTERS.filter(function (f) { return state.filters[f[0]]; });
+    $("a-filter-count").textContent = active.length ? active.length + " on" : "";
+    var chips = $("a-chips");
+    chips.hidden = !active.length;
+    chips.innerHTML = active.length
+      ? '<span class="chips-label">Showing only visits where</span>' + active.map(function (f) {
+          var text = f[1] + ": " + filterLabel(f[0], state.filters[f[0]]);
+          return '<button type="button" class="chip" data-clear="' + f[0] + '" aria-label="Remove filter ' + esc(text) + '">' +
+            esc(f[1]) + ": <b>" + esc(filterLabel(f[0], state.filters[f[0]])) + '</b> <span aria-hidden="true">&times;</span></button>';
+        }).join("") + '<button type="button" class="chip-clear" data-clear="*">Clear all</button>'
+      : "";
+  }
+
+  function setFilter(key, value) {
+    if (key === "*") state.filters = {};
+    else if (value) state.filters[key] = value;
+    else delete state.filters[key];
+    var q = new URLSearchParams(state.filters).toString();
+    history.replaceState(null, "", "#/analytics" + (q ? "?" + q : ""));
+    load();
+  }
+
   function render(r) {
+    renderFilters(r);
     kpis(r);
     chart(r);
 
@@ -189,18 +256,20 @@ window.dkAnalytics = (function () {
         '<span class="f-val">' + num(s.count) + ' <small>' + (r.funnel[0].count ? pct(s.count / first) : "") + "</small></span></li>";
     }).join("") + "</ol>";
 
-    $("a-sources").innerHTML = bars(r.sources, function (s) { return esc(s.key); }, function (s) { return s.count; }, "Source") +
-      (r.campaigns.length ? bars(r.campaigns, function (s) { return esc(s.key); }, function (s) { return s.count; }, "Campaign") : "");
+    $("a-sources").innerHTML = bars(r.sources, function (s) { return esc(s.key); }, function (s) { return s.count; }, "Source", null, "source") +
+      (r.campaigns.length ? bars(r.campaigns, function (s) { return esc(s.key); }, function (s) { return s.count; }, "Campaign", null, "campaign") : "");
 
     $("a-pages").innerHTML = r.pages.length
       ? table(["Page", "Views", "Visitors", "Avg. time", "Scrolled"], r.pages.map(function (p) {
-          return ['<span class="page">' + esc(pageName(p.path)) + '</span> <span class="path">' + esc(p.path) + "</span>", num(p.views), num(p.visitors), dur(p.avgTime), Math.round(p.avgDepth) + "%"];
+          var name = state.filters.page === p.path ? '<span class="page">' + esc(pageName(p.path)) + "</span>"
+            : '<button type="button" class="page pick" data-fk="page" data-fv="' + esc(p.path) + '" title="Show only visits that viewed this page">' + esc(pageName(p.path)) + "</button>";
+          return [name + ' <span class="path">' + esc(p.path) + "</span>", num(p.views), num(p.visitors), dur(p.avgTime), Math.round(p.avgDepth) + "%"];
         }))
       : '<p class="none">No data yet.</p>';
 
-    var pageBars = function (list) { return bars(list, function (s) { return esc(pageName(s.key)); }, function (s) { return s.count; }, "Page"); };
-    $("a-entries").innerHTML = pageBars(r.entries);
-    $("a-exits").innerHTML = pageBars(r.exits);
+    var pageBars = function (list, key) { return bars(list, function (s) { return esc(pageName(s.key)); }, function (s) { return s.count; }, "Page", null, key); };
+    $("a-entries").innerHTML = pageBars(r.entries, "entry");
+    $("a-exits").innerHTML = pageBars(r.exits, "page");
 
     $("a-flows").innerHTML = r.flows.length
       ? table(["From → to", "Times"], r.flows.map(function (f) {
@@ -214,10 +283,10 @@ window.dkAnalytics = (function () {
         }))
       : '<p class="none">No clicks yet.</p>';
 
-    $("a-countries").innerHTML = bars(r.countries, function (s) { return esc(country(s.key)); }, function (s) { return s.count; }, "Country");
-    $("a-devices").innerHTML = bars(r.devices, function (s) { return esc(s.key); }, function (s) { return s.count; }, "Device") +
-      bars(r.browsers, function (s) { return esc(s.key); }, function (s) { return s.count; }, "Browser") +
-      bars(r.systems, function (s) { return esc(s.key); }, function (s) { return s.count; }, "System");
+    $("a-countries").innerHTML = bars(r.countries, function (s) { return esc(country(s.key)); }, function (s) { return s.count; }, "Country", null, "country");
+    $("a-devices").innerHTML = bars(r.devices, function (s) { return esc(s.key); }, function (s) { return s.count; }, "Device", null, "device") +
+      bars(r.browsers, function (s) { return esc(s.key); }, function (s) { return s.count; }, "Browser", null, "browser") +
+      bars(r.systems, function (s) { return esc(s.key); }, function (s) { return s.count; }, "System", null, "os");
 
     $("a-recent").innerHTML = r.recent.length
       ? '<ol class="visits">' + r.recent.map(function (v) {
@@ -244,7 +313,10 @@ window.dkAnalytics = (function () {
     var ticket = ++state.loading;
     $("a-msg").textContent = "Loading…";
     $("a-msg").className = "msg";
-    return state.api("analytics", null, "range=" + state.range + "&tz=" + encodeURIComponent(tz))
+    var q = new URLSearchParams(state.filters);
+    q.set("range", state.range);
+    q.set("tz", tz);
+    return state.api("analytics", null, q.toString())
       .then(function (data) {
         if (ticket !== state.loading) return;
         state.report = data.report;
@@ -271,8 +343,28 @@ window.dkAnalytics = (function () {
   var wired = false;
   function show(api) {
     state.api = api;
+    // Filters come from the address: #/analytics?source=Facebook&device=Mobile
+    var qs = location.hash.split("?")[1] || "";
+    state.filters = {};
+    new URLSearchParams(qs).forEach(function (v, k) {
+      if (v && FILTERS.some(function (f) { return f[0] === k; })) state.filters[k] = v;
+    });
     if (!wired) {
       wired = true;
+      $("a-filters").addEventListener("change", function (e) {
+        if (e.target.name) setFilter(e.target.name, e.target.value);
+      });
+      $("a-filters").addEventListener("submit", function (e) { e.preventDefault(); });
+      $("a-chips").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-clear]");
+        if (b) setFilter(b.getAttribute("data-clear"), "");
+      });
+      $("a-body").addEventListener("click", function (e) {
+        var b = e.target.closest(".pick[data-fk]");
+        if (!b) return;
+        setFilter(b.getAttribute("data-fk"), b.getAttribute("data-fv"));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
       seg("a-range", "data-range", function (v) { state.range = v; load(); });
       seg("a-metric", "data-metric", function (v) { state.metric = v; if (state.report) chart(state.report); });
       var t;

@@ -77,12 +77,13 @@
     $("view-posts").hidden = true;
     $("view-edit").hidden = true;
     var m = hash.match(/^#\/edit\/([a-f0-9]{24})$/);
-    var section = hash === "#/analytics" ? "analytics" : "posts";
+    var isAnalytics = hash.indexOf("#/analytics") === 0; // filters ride along: #/analytics?country=US
+    var section = isAnalytics ? "analytics" : "posts";
     Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"), function (a) {
       if (a.getAttribute("data-nav") === section) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
-    if (hash === "#/analytics") {
+    if (isAnalytics) {
       $("view-analytics").hidden = false;
       window.dkAnalytics.show(api);
     } else if (hash === "#/new") openEditor(null);

@@ -931,3 +931,153 @@ body.admin {
     display: none;
   }
 }
+
+/* ---------- Analytics filters ---------- */
+.filter-box {
+  margin: 0 0 12px;
+}
+.filter-box summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font: 600 0.9rem/1 var(--text);
+  cursor: pointer;
+  list-style: none;
+}
+.filter-box summary::-webkit-details-marker {
+  display: none;
+}
+.filter-box summary svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.filter-box[open] summary,
+.filter-box summary:hover {
+  border-color: var(--navy);
+}
+.fb-count:not(:empty) {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--paper);
+  font-size: 0.76rem;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-m);
+}
+.filter {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.filter span {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+.filter select {
+  max-width: 190px;
+  font: 600 0.88rem/1.2 var(--text);
+  color: var(--navy);
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-s);
+  padding: 8px 10px;
+  cursor: pointer;
+}
+.filter.on select {
+  border-color: var(--navy);
+  box-shadow: inset 0 0 0 1px var(--navy);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+.chips-label {
+  font-size: 0.88rem;
+  color: var(--slate);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--paper);
+  font: 500 0.86rem/1 var(--text);
+  cursor: pointer;
+}
+.chip b {
+  font-weight: 700;
+}
+.chip span {
+  font-size: 1.05rem;
+  line-height: 0.8;
+  opacity: 0.8;
+}
+.chip:hover span {
+  opacity: 1;
+}
+.chip-clear {
+  padding: 7px 6px;
+  border: 0;
+  background: none;
+  color: var(--navy);
+  font: 600 0.86rem/1 var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+/* Row names that filter on click */
+.pick {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.atable .bar-label.pick {
+  padding: 0;
+}
+.pick:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.atable .page.pick {
+  font-weight: 600;
+}
+@media (max-width: 560px) {
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .filter select {
+    max-width: none;
+    width: 100%;
+  }
+}
