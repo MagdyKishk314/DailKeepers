@@ -34,7 +34,7 @@ const API = {
   "/api/admin": handleAdmin,
 };
 
-// Same as the rewrites in vercel.json. Each returns [handler, extra query params].
+// Page routes. Each returns [handler, extra query params].
 const ROUTES = [
   [/^\/blog\/?$/, () => [handleBlog, {}]],
   [/^\/blog\/([^/]+)\/?$/, (m) => [handleBlog, { slug: decodeURIComponent(m[1]) }]],

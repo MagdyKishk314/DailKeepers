@@ -1,12 +1,6 @@
 {
   "outputDirectory": "public",
   "cleanUrls": true,
-  "rewrites": [
-    { "source": "/blog", "destination": "/api/blog" },
-    { "source": "/blog/:slug", "destination": "/api/blog?slug=:slug" },
-    { "source": "/img/:id", "destination": "/api/img?id=:id" },
-    { "source": "/sitemap.xml", "destination": "/api/sitemap" }
-  ],
   "headers": [
     {
       "source": "/admin",
