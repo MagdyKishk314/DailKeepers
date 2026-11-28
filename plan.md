@@ -2,7 +2,7 @@
 
 Ideas for improving dialkeepers.pro, in rough priority order. Tick items off as they ship and add new ideas to the backlog at the end.
 
-The Miro board has the same plan visually: chapter 9 Website (https://miro.com/app/board/uXjVEKf4fGM=/?moveToWidget=3458764691855900173).
+The Miro board shows the landing page 1:1 with the reasons behind each design choice: the Website frame (https://miro.com/app/board/uXjVEKf4fGM=/?moveToWidget=3458764691856243052).
 
 ## Done
 
