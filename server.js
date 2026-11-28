@@ -59,9 +59,23 @@ async function findFile(pathname) {
   }
 }
 
+// Pages: Vercel's edge keeps a copy for an hour (each deploy starts a fresh cache), so visitors
+// don't wait for the server. Fonts never change; images rarely do.
+function cacheFor(filePath, status) {
+  if (status !== 200) return "no-store";
+  const ext = path.extname(filePath);
+  if (ext === ".html") return "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400";
+  if (ext === ".woff2") return "public, max-age=31536000, immutable";
+  if ([".png", ".webp", ".svg"].includes(ext)) return "public, max-age=2592000";
+  return "public, max-age=0, must-revalidate";
+}
+
 async function serveFile(res, filePath, status = 200) {
   const data = await readFile(filePath);
-  res.writeHead(status, { "Content-Type": TYPES[path.extname(filePath)] || "application/octet-stream" });
+  res.writeHead(status, {
+    "Content-Type": TYPES[path.extname(filePath)] || "application/octet-stream",
+    "Cache-Control": cacheFor(filePath, status),
+  });
   res.end(data);
 }
 

@@ -485,6 +485,9 @@ html {
   right: 0;
   bottom: 5%;
   height: 140px;
+  /* Its own layer: redrawing the line never repaints the rest of the hero. */
+  contain: layout paint;
+  will-change: transform;
 }
 .signal svg {
   width: 100%;
@@ -514,12 +517,27 @@ html {
   margin: -5px 0 0 -5px;
   border-radius: 50%;
   background: var(--amber);
-  box-shadow: 0 0 0 6px rgba(242, 163, 58, 0.18);
+}
+/* The pulse is a ring that grows and fades. Only transform and opacity change, so the
+   graphics chip animates it without repainting the hero (a box-shadow pulse cost ~2 s of
+   blocked time on phones). */
+.sig-dot::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: rgba(242, 163, 58, 0.18);
   animation: sig-dot 2.4s ease-in-out infinite;
+  animation-play-state: paused;
+  will-change: transform, opacity;
+}
+.is-idle .sig-dot::after {
+  animation-play-state: running;
 }
 @keyframes sig-dot {
   50% {
-    box-shadow: 0 0 0 12px rgba(242, 163, 58, 0.06);
+    transform: scale(1.55);
+    opacity: 0.35;
   }
 }
 .sig-label {
@@ -570,8 +588,10 @@ html {
     transform: none;
   }
 }
+/* The hero shows instantly. Its old 0.8 s fade-in cost phones about 1.4 s of blocked time
+   while the page was loading. */
 .hero-in {
-  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: none;
 }
 
 /* ---------- Section heads: small amber label, big heading, centred ---------- */
@@ -838,18 +858,42 @@ h3 {
 /* Logo marquee: four identical lists side by side. Sliding the track by half (two lists,
    about 2600px) makes the loop seamless and keeps wide screens filled. Moves left to right. */
 .marquee {
+  position: relative;
   overflow: hidden;
-  /* Fade the logos in and out at the edges. */
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+/* Fade the logos in and out at the edges with two paper-coloured strips laid on top. (A CSS mask
+   looked the same but made the browser redraw the whole 5,000px row on every frame.) */
+.marquee::before,
+.marquee::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 12%;
+  pointer-events: none;
+}
+.marquee::before {
+  left: 0;
+  background: linear-gradient(to right, var(--paper), rgba(247, 245, 240, 0));
+}
+.marquee::after {
+  right: 0;
+  background: linear-gradient(to left, var(--paper), rgba(247, 245, 240, 0));
 }
 .marquee-track {
   display: flex;
   width: max-content;
   animation: marquee 60s linear infinite;
+  /* Still while the page loads; main.js adds .is-idle to <html> once loading is done. */
+  animation-play-state: paused;
+  will-change: transform;
 }
-.marquee:hover .marquee-track,
-.logos.is-paused .marquee-track {
+.is-idle .marquee-track {
+  animation-play-state: running;
+}
+.is-idle .marquee:hover .marquee-track,
+.is-idle .logos.is-paused .marquee-track {
   animation-play-state: paused;
 }
 .marquee-toggle {
@@ -1378,7 +1422,7 @@ h3 {
   .hero-in {
     animation: none;
   }
-  .sig-dot {
+  .sig-dot::after {
     animation: none;
   }
   .reveal {
@@ -1941,4 +1985,15 @@ html.audit-open {
 .field label .opt {
   font-weight: 500;
   color: var(--muted);
+}
+
+/* Phones: a solid top bar instead of frosted glass, so nothing has to be re-blurred while the
+   hero moves underneath. */
+@media (max-width: 600px) {
+  .topbar-inner,
+  .topbar.is-stuck .topbar-inner {
+    background: rgba(14, 34, 56, 0.97);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }

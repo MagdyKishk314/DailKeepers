@@ -96,6 +96,21 @@
     });
   }
 
+  /* ---------- Endless animations wait until the page has loaded and the browser is idle ---------- */
+  // Moving things during load kept phones busy for over a second. CSS animations (the logo row,
+  // the dot's pulse) start when <html> gets .is-idle.
+  var onIdle = function (fn) {
+    var later = function () {
+      if (window.requestIdleCallback) window.requestIdleCallback(fn, { timeout: 2500 });
+      else setTimeout(fn, 1200);
+    };
+    if (document.readyState === "complete") later();
+    else window.addEventListener("load", later);
+  };
+  onIdle(function () {
+    document.documentElement.classList.add("is-idle");
+  });
+
   /* ---------- Hero signal: jagged on the left, steady on the right ---------- */
   var signal = document.querySelector(".signal");
   if (signal) {
@@ -103,7 +118,8 @@
     var dot = signal.querySelector(".sig-dot");
     var W = 1000;
     var MID = 100;
-    var STEP = 4;
+    // Points along the line: fewer on phones, where every frame costs more.
+    var STEP = window.innerWidth < 700 ? 20 : 8;
 
     // 0 on the left (unmanaged), easing to 1 on the right (managed).
     var calmAt = function (u) {
@@ -135,14 +151,22 @@
       if (dot) dot.style.top = (yAt(0.5, t) / 2).toFixed(2) + "%";
     };
 
-    if (reduce) {
-      draw(0);
-    } else {
-      // Only animate while the hero is on screen.
+    // A still frame right away; the motion starts only once the page has loaded and the
+    // browser is idle, so it never slows down the first view.
+    draw(0);
+    // Phones get the still line: redrawing it every frame kept a phone's processor busy for
+    // about 1.5 seconds while the page loads. Larger screens keep the motion.
+    var animate = !reduce && window.matchMedia("(min-width: 701px)").matches;
+    if (animate) {
+      // Only animate while the hero is on screen, at 30 frames a second.
       var running = false;
+      var last = 0;
       var loop = function (now) {
         if (!running) return;
-        draw(now / 1000);
+        if (now - last >= 33) {
+          last = now;
+          draw(now / 1000);
+        }
         requestAnimationFrame(loop);
       };
       var start = function (on) {
@@ -153,13 +177,16 @@
           running = false;
         }
       };
-      if (hasIO) {
-        new IntersectionObserver(function (items) {
-          start(items[0].isIntersecting);
-        }).observe(signal);
-      } else {
-        start(true);
-      }
+      var begin = function () {
+        if (hasIO) {
+          new IntersectionObserver(function (items) {
+            start(items[0].isIntersecting);
+          }).observe(signal);
+        } else {
+          start(true);
+        }
+      };
+      onIdle(begin);
     }
   }
 
