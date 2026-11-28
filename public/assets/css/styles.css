@@ -1936,3 +1936,9 @@ html.audit-open {
     animation: rise 0.3s ease both;
   }
 }
+
+/* "(optional)" after a form label */
+.field label .opt {
+  font-weight: 500;
+  color: var(--muted);
+}

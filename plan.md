@@ -46,7 +46,7 @@ Targets (now → goal): bounce rate 91% → under 60% · average visit 17 s → 
 
 ### 3. Make asking easy
 
-- [x] Short first step: name, WhatsApp or email, and dialer; company, seats and message are optional (2026-11-28).
+- [x] Short first step: name, WhatsApp number and dialer; email, company, seats and message are optional (2026-11-28).
 - [x] Every free-audit button opens the short form in a panel, wherever the visitor is (2026-11-28). Opening it counts as "saw the audit form" in analytics.
 - [ ] WhatsApp chat button for phone visitors.
 - [x] A "Get your free audit" button after Problems, How it works and Promises (home), and after How it works (AI Automation, Build Your CRM) (2026-11-28).

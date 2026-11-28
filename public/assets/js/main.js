@@ -337,7 +337,8 @@
       '<p class="audit-sub">Takes 20 seconds. Free, no access needed, no commitment.</p>' +
       '<form class="audit-form" id="audit-form" action="/api/lead" method="post" data-lead-form novalidate>' +
       '<div class="field"><label for="a-name">Name</label><input id="a-name" name="name" autocomplete="name" maxlength="120" required></div>' +
-      '<div class="field"><label for="a-contact">WhatsApp or email</label><input id="a-contact" name="contact" maxlength="200" placeholder="+1 555 123 4567 or you@company.com" required></div>' +
+      '<div class="field"><label for="a-phone">WhatsApp number</label><input id="a-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="+1 555 123 4567" required></div>' +
+      '<div class="field"><label for="a-email">Email <span class="opt">(optional)</span></label><input id="a-email" name="email" type="email" autocomplete="email" maxlength="200" placeholder="you@company.com"></div>' +
       '<div class="field"><label for="a-platform">Your dialer</label><input id="a-platform" name="platform" list="a-dialers" maxlength="80" placeholder="Pick one or type yours" required>' +
       '<datalist id="a-dialers">' + DIALERS.map(function (x) { return '<option value="' + x + '"></option>'; }).join("") + "</datalist></div>" +
       '<div class="hp" aria-hidden="true"><label for="a-web">Leave this empty</label><input id="a-web" name="website" tabindex="-1" autocomplete="off"></div>' +
