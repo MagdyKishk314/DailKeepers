@@ -1790,3 +1790,149 @@ main .empty {
     justify-content: center;
   }
 }
+
+/* ---------- Getting visitors to the audit form ---------- */
+/* An audit button after a section, with the no-risk line beside it. */
+.mid-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 20px;
+  margin-top: 48px;
+  text-align: center;
+}
+.mid-cta span {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* "Add more details (optional)" in the home page form */
+.more {
+  grid-column: 1 / -1;
+}
+.more summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.more summary:hover {
+  color: var(--fg);
+}
+.more[open] summary {
+  margin-bottom: 16px;
+}
+
+/* The audit panel: a centred box on desktop, a sheet from the bottom on phones. */
+.audit-dialog {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.audit-dialog::backdrop {
+  background: rgba(10, 24, 38, 0.65);
+}
+html.audit-open {
+  overflow: hidden;
+}
+.audit-sheet {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(560px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  overflow-y: auto;
+  padding: 36px 32px 32px;
+  border-radius: var(--r-l);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.7);
+}
+.audit-sheet h2 {
+  font-size: clamp(1.7rem, 4vw, 2.2rem);
+}
+.audit-sheet .eyebrow {
+  margin-bottom: 12px;
+}
+.audit-sub {
+  margin: 10px 0 22px;
+  color: var(--muted);
+}
+.audit-form {
+  display: grid;
+  gap: 16px;
+}
+.audit-submit {
+  width: 100%;
+  margin-top: 4px;
+}
+.audit-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(247, 245, 240, 0.1);
+  color: var(--paper);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.audit-close:hover {
+  background: rgba(247, 245, 240, 0.2);
+}
+.audit-sheet .booking h2:focus {
+  outline: none;
+}
+
+/* Phones: the "free audit" bar fixed to the bottom of the screen */
+.audit-bar {
+  display: none;
+}
+@media (max-width: 600px) {
+  .audit-sheet {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    transform: none;
+    width: 100%;
+    max-height: 92%;
+    padding: 28px 20px calc(24px + env(safe-area-inset-bottom));
+    border-radius: 22px 22px 0 0;
+  }
+  .audit-bar:not([hidden]) {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(10, 24, 38, 0.94);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(247, 245, 240, 0.12);
+  }
+  .audit-bar .btn {
+    width: 100%;
+  }
+  html.has-audit-bar body {
+    padding-bottom: 76px;
+  }
+  .mid-cta .btn {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .audit-bar:not([hidden]) {
+    animation: rise 0.3s ease both;
+  }
+}

@@ -201,7 +201,7 @@
   // ---------- The audit form ----------
   var formStarted = false;
   document.addEventListener("focusin", function (e) {
-    if (formStarted || !e.target.closest || !e.target.closest("#book-form")) return;
+    if (formStarted || !e.target.closest || !e.target.closest("form[data-lead-form]")) return;
     formStarted = true;
     window.dkTrack("form_start");
   });

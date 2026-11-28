@@ -169,6 +169,7 @@
           </dl>
         </article>
       </div>
+      <p class="mid-cta"><a class="btn btn-amber" href="#book">Get your free dialer audit</a><span>Free, no access needed, no commitment.</span></p>
     </div>
   </section>
 
@@ -185,6 +186,7 @@
         <li><h3>We fix it and keep it fixed</h3><p>Your Keeper makes the changes and looks after your numbers, data and dialing day to day.</p></li>
         <li><h3>A report every week</h3><p>You get a dialer performance report: what we changed, what you saved on numbers and data, and how steady your dialing was.</p></li>
       </ol>
+      <p class="mid-cta"><a class="btn btn-amber" href="#book">Get your free dialer audit</a><span>Free, no access needed, no commitment.</span></p>
     </div>
   </section>
 
@@ -201,6 +203,7 @@
         <li class="tile on-navy"><p class="big">Reports</p><h3>Weekly performance reports</h3><p>See what we changed, what you saved and how steady your dialing was.</p></li>
       </ul>
       <p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Each commitment is written into your agreement before work starts.</p>
+      <p class="mid-cta"><a class="btn btn-amber" href="#book">Get your free dialer audit</a><span>Free, no access needed, no commitment.</span></p>
     </div>
   </section>
 
@@ -251,7 +254,7 @@
       <div>
         <p class="eyebrow">Free audit</p>
         <h2 id="h-book">Get your free dialer audit.</h2>
-        <p class="sub">Tell us a little about your setup. We reply with a time for a short call, where we look at your numbers, data and dialing together.</p>
+        <p class="sub">Three quick fields. Then pick a time for a short call, where we look at your numbers, data and dialing together.</p>
         <ul class="checklist">
           <li>Which numbers you pay for and don&#39;t need</li>
           <li>Where your data is being burned</li>
@@ -260,18 +263,22 @@
         </ul>
       </div>
       <div class="form-card">
-        <form class="form" id="book-form" action="/api/lead" method="post" aria-labelledby="h-book">
+        <form class="form" id="book-form" action="/api/lead" method="post" aria-labelledby="h-book" data-lead-form>
           <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" maxlength="120" required></div>
-          <div class="field"><label for="f-co">Company</label><input id="f-co" name="company" autocomplete="organization" maxlength="160" required></div>
-          <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required></div>
-          <div class="field"><label for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="Include country code" required></div>
-          <div class="field"><label for="f-platform">Your dialer</label>
+          <div class="field"><label for="f-contact">WhatsApp or email</label><input id="f-contact" name="contact" maxlength="200" placeholder="+1 555 123 4567 or email" required></div>
+          <div class="field wide"><label for="f-platform">Your dialer</label>
             <input id="f-platform" name="platform" list="dialers" maxlength="80" placeholder="Pick one or type yours" required>
             <datalist id="dialers">
               <option value="ReadyMode"></option><option value="Convoso"></option><option value="GoHighLevel"></option><option value="CallTools"></option><option value="VICIdial"></option><option value="Enzo Dialer"></option>
             </datalist></div>
-          <div class="field"><label for="f-seats">Agent seats</label><input id="f-seats" name="seats" inputmode="numeric" maxlength="20" placeholder="For example, 25"></div>
-          <div class="field wide"><label for="f-msg">What is frustrating you most about your dialer?</label><textarea id="f-msg" name="message" maxlength="2000"></textarea></div>
+          <details class="more wide">
+            <summary>Add more details (optional)</summary>
+            <div class="form">
+              <div class="field"><label for="f-co">Company</label><input id="f-co" name="company" autocomplete="organization" maxlength="160"></div>
+              <div class="field"><label for="f-seats">Agent seats</label><input id="f-seats" name="seats" inputmode="numeric" maxlength="20" placeholder="For example, 25"></div>
+              <div class="field wide"><label for="f-msg">What is frustrating you most about your dialer?</label><textarea id="f-msg" name="message" maxlength="2000"></textarea></div>
+            </div>
+          </details>
           <div class="hp" aria-hidden="true"><label for="f-web">Leave this empty</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
           <div class="form-foot">
             <button class="btn btn-amber" type="submit">Get my free audit</button>

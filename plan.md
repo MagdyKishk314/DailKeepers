@@ -39,16 +39,17 @@ Targets (now → goal): bounce rate 91% → under 60% · average visit 17 s → 
 
 ### 2. Win the first 5 seconds on phones
 
-- [ ] Sticky "Free audit" bar at the bottom of the screen on phones.
+- [x] Sticky "Free audit" bar at the bottom of the screen on phones (2026-11-28).
 - [ ] Shorter phone hero: headline, one line and the button, without scrolling.
 - [ ] Show the 3 problems as tappable cards right under the hero.
 - [ ] Check load speed inside the Facebook app browser; aim for under 2 seconds.
 
 ### 3. Make asking easy
 
-- [ ] Short first step: name, WhatsApp or email, and dialer. The rest later.
+- [x] Short first step: name, WhatsApp or email, and dialer; company, seats and message are optional (2026-11-28).
+- [x] Every free-audit button opens the short form in a panel, wherever the visitor is (2026-11-28). Opening it counts as "saw the audit form" in analytics.
 - [ ] WhatsApp chat button for phone visitors.
-- [ ] A "Get your free audit" button after every section, not only at the end.
+- [x] A "Get your free audit" button after Problems, How it works and Promises (home), and after How it works (AI Automation, Build Your CRM) (2026-11-28).
 - [ ] Confirmation email: what happens next, plus the booking link.
 
 ### 4. Show proof

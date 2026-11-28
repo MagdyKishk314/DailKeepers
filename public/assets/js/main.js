@@ -240,7 +240,8 @@
     return li;
   }
 
-  var CALENDLY_JS ="https://assets.calendly.com/assets/external/widget.js";
+  /* ---------- The audit form: send it, then book a call in Calendly ---------- */
+  var CALENDLY_JS = "https://assets.calendly.com/assets/external/widget.js";
 
   // Calendly tells the page when a call is booked: record it in our analytics and for Meta ads.
   window.addEventListener("message", function (e) {
@@ -249,24 +250,13 @@
     if (window.fbq) window.fbq("track", "Schedule");
   });
 
-  function showBooking(lead) {
-    var booking = document.getElementById("booking");
-    var frame = document.getElementById("booking-frame");
-    if (!booking || !frame) return;
-    // Tell the Meta Pixel a lead came in.
-    if (window.fbq) window.fbq("track", "Lead");
-    if (window.dkTrack) window.dkTrack("lead");
-    form.hidden = true;
-    booking.hidden = false;
-    var heading = document.getElementById("booking-h");
-    if (heading) heading.focus();
-
-    // Pre-fill the visitor's name and email in Calendly.
-    var url =
-      CALENDLY_URL +
-      "&name=" + encodeURIComponent(lead.name || "") +
-      "&email=" + encodeURIComponent(lead.email || "");
+  function loadCalendly(frame, lead) {
+    // Pre-fill the visitor's name, and their email if they gave one.
+    var contact = lead.contact || lead.email || "";
+    var url = CALENDLY_URL + "&name=" + encodeURIComponent(lead.name || "") +
+      (contact.indexOf("@") > 0 ? "&email=" + encodeURIComponent(contact) : "");
     var init = function () {
+      frame.textContent = "";
       window.Calendly.initInlineWidget({ url: url, parentElement: frame });
     };
     if (window.Calendly) return init();
@@ -277,10 +267,9 @@
     document.head.appendChild(script);
   }
 
-  /* ---------- Form ---------- */
-  var form = document.getElementById("book-form");
-  var msg = document.getElementById("form-msg");
-  if (form && msg && window.fetch) {
+  // Sends a lead form without a page reload. On success: count the lead, then onDone(payload).
+  function wireLeadForm(form, msg, onDone) {
+    if (!form || !msg || !window.fetch) return;
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
       if (!form.checkValidity()) {
@@ -290,30 +279,26 @@
       var button = form.querySelector('button[type="submit"]');
       button.disabled = true;
       msg.textContent = "Sending.";
-
-      var payload = {};
+      var payload = { page: location.pathname };
       new FormData(form).forEach(function (value, key) {
         payload[key] = value;
       });
-
-      fetch(form.action, {
+      fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(payload),
       })
         .then(function (res) {
-          return res
-            .json()
-            .catch(function () {
-              return {};
-            })
-            .then(function (data) {
-              if (res.ok && data.ok) {
-                showBooking(payload);
-              } else {
-                msg.textContent = data.message || "Something went wrong. Try again in a minute.";
-              }
-            });
+          return res.json().catch(function () { return {}; }).then(function (data) {
+            if (res.ok && data.ok) {
+              msg.textContent = "";
+              if (window.fbq) window.fbq("track", "Lead");
+              if (window.dkTrack) window.dkTrack("lead");
+              onDone(payload);
+            } else {
+              msg.textContent = data.message || "Something went wrong. Try again in a minute.";
+            }
+          });
         })
         .catch(function () {
           msg.textContent = "Could not reach the server. Check your connection and try again.";
@@ -323,4 +308,111 @@
         });
     });
   }
+
+  // The full form at the bottom of the home page.
+  var bookForm = document.getElementById("book-form");
+  wireLeadForm(bookForm, document.getElementById("form-msg"), function (lead) {
+    var booking = document.getElementById("booking");
+    bookForm.hidden = true;
+    booking.hidden = false;
+    document.getElementById("booking-h").focus();
+    loadCalendly(document.getElementById("booking-frame"), lead);
+  });
+
+  /* ---------- Audit panel: every "free audit" link opens the short form right where you are ---------- */
+  var DIALERS = ["ReadyMode", "Convoso", "GoHighLevel", "CallTools", "VICIdial", "Enzo Dialer"];
+  var panel = null;
+
+  function buildPanel() {
+    var d = document.createElement("dialog");
+    d.className = "audit-dialog";
+    d.id = "audit";
+    d.setAttribute("aria-labelledby", "audit-h");
+    d.innerHTML =
+      '<div class="audit-sheet on-dark">' +
+      '<button class="audit-close" type="button" aria-label="Close">&times;</button>' +
+      '<div class="audit-step" id="audit-step">' +
+      '<p class="eyebrow">Free audit</p>' +
+      '<h2 id="audit-h">Get your free dialer audit.</h2>' +
+      '<p class="audit-sub">Takes 20 seconds. Free, no access needed, no commitment.</p>' +
+      '<form class="audit-form" id="audit-form" action="/api/lead" method="post" data-lead-form novalidate>' +
+      '<div class="field"><label for="a-name">Name</label><input id="a-name" name="name" autocomplete="name" maxlength="120" required></div>' +
+      '<div class="field"><label for="a-contact">WhatsApp or email</label><input id="a-contact" name="contact" maxlength="200" placeholder="+1 555 123 4567 or you@company.com" required></div>' +
+      '<div class="field"><label for="a-platform">Your dialer</label><input id="a-platform" name="platform" list="a-dialers" maxlength="80" placeholder="Pick one or type yours" required>' +
+      '<datalist id="a-dialers">' + DIALERS.map(function (x) { return '<option value="' + x + '"></option>'; }).join("") + "</datalist></div>" +
+      '<div class="hp" aria-hidden="true"><label for="a-web">Leave this empty</label><input id="a-web" name="website" tabindex="-1" autocomplete="off"></div>' +
+      '<button class="btn btn-amber audit-submit" type="submit">Get my free audit</button>' +
+      '<p class="form-msg" id="audit-msg" role="status" aria-live="polite"></p>' +
+      "</form></div>" +
+      '<div class="booking" id="audit-booking" hidden>' +
+      '<h2 id="audit-done" tabindex="-1">Thanks. Now pick a time for your call.</h2>' +
+      "<p>Your details are in. Choose a slot below and it goes straight into our calendar.</p>" +
+      '<div class="booking-frame" id="audit-frame"></div>' +
+      '<p class="booking-alt">Calendar not loading? <a href="https://calendly.com/magdy314-work/free-audit" target="_blank" rel="noopener">Open it in a new tab</a>.</p>' +
+      "</div></div>";
+    document.body.appendChild(d);
+
+    d.querySelector(".audit-close").addEventListener("click", function () { d.close(); });
+    // A click on the dimmed area around the panel closes it.
+    d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
+    d.addEventListener("close", function () {
+      document.documentElement.classList.remove("audit-open");
+      syncBar();
+    });
+    wireLeadForm(d.querySelector("#audit-form"), d.querySelector("#audit-msg"), function (lead) {
+      d.querySelector("#audit-step").hidden = true;
+      d.querySelector("#audit-booking").hidden = false;
+      d.querySelector("#audit-done").focus();
+      loadCalendly(d.querySelector("#audit-frame"), lead);
+    });
+    return d;
+  }
+
+  function openPanel() {
+    panel = panel || buildPanel();
+    if (panel.open) return;
+    document.documentElement.classList.add("audit-open");
+    panel.showModal();
+    syncBar();
+    if (window.dkTrack) window.dkTrack("form_open");
+    var first = panel.querySelector("#audit-step:not([hidden]) input");
+    if (first) first.focus();
+  }
+
+  var canPanel = typeof HTMLDialogElement === "function" && "showModal" in HTMLDialogElement.prototype;
+  if (canPanel) {
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href="#book"], a[href="/#book"]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      openPanel();
+    });
+  }
+
+  /* ---------- Phones: a "free audit" bar fixed to the bottom of the screen ---------- */
+  var bar = document.createElement("div");
+  bar.className = "audit-bar";
+  bar.hidden = true;
+  bar.innerHTML = '<a class="btn btn-amber" href="/#book">Get your free dialer audit</a>';
+  document.body.appendChild(bar);
+
+  var bookVisible = false;
+  var bookSection = document.getElementById("book");
+  if (bookSection && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (items) {
+      bookVisible = items[0].isIntersecting;
+      syncBar();
+    }).observe(bookSection);
+  }
+  // Shown once the visitor scrolls past most of the first screen; hidden while the form itself,
+  // the panel or the cookie banner is on screen.
+  function syncBar() {
+    var show = window.scrollY > window.innerHeight * 0.6 && !bookVisible &&
+      !(panel && panel.open) && !document.getElementById("consent");
+    bar.hidden = !show;
+    document.documentElement.classList.toggle("has-audit-bar", show);
+  }
+  window.addEventListener("scroll", syncBar, { passive: true });
+  window.addEventListener("resize", syncBar);
+  syncBar();
 })();
