@@ -93,6 +93,7 @@
   if (reply) {
     reply.then(function (r) {
       if (!r) return;
+      if (r.pixelId) pixelId = r.pixelId;
       if (!r.consentRequired) {
         if (!consent) {
           consent = "implied";
@@ -101,13 +102,13 @@
         if (consent !== "denied") {
           remember();
           loadClarity(r.clarityId);
-          loadPixel();
+          loadPixel(r.pixelId);
         }
       } else if (consent === "granted") {
         loadClarity(r.clarityId);
-        loadPixel();
+        loadPixel(r.pixelId);
       } else if (!consent || consent === "implied") {
-        showBanner(r.clarityId);
+        showBanner(r.clarityId, r.pixelId);
       }
     }).catch(function () {});
   }
@@ -127,14 +128,17 @@
   }
 
   // Meta Pixel (ad measurement). main.js sends "Lead" and "Schedule" through it when it is loaded.
-  function loadPixel() {
-    if (window.fbq) return;
+  // The pixel id comes from the server (META_PIXEL_ID in Vercel), so it can change without a code edit.
+  var pixelId = null;
+  function loadPixel(id) {
+    if (id) pixelId = id;
+    if (!pixelId || window.fbq) return;
     !function (f, b, e, v, n, t, s) {
       if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
       if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0;
       t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
     }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
-    window.fbq("init", "2337230370408550");
+    window.fbq("init", pixelId);
     window.fbq("track", "PageView");
   }
 
@@ -153,7 +157,8 @@
     window.dkTrack("consent", { value: consent });
   };
 
-  function showBanner(clarityId) {
+  function showBanner(clarityId, bannerPixelId) {
+    if (bannerPixelId) pixelId = bannerPixelId;
     if (document.getElementById("consent")) return;
     var box = document.createElement("section");
     box.id = "consent";
